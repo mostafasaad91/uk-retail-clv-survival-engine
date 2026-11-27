@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.067M-Row UK Retail — Multi-Model Data Science &amp; CLV Command Center | Mostafa Saad</title>
+  <meta name="description" content="Live 4-page Data Science & CLV dashboard built on 1,067,371 real UCI Online Retail II multi-sheet Excel transactions: SQLite Star Schema, Stacking Ensemble (0.7979 AUC), 73.22% CLV concentration, TreeSHAP, Kaplan-Meier Survival, Isolation Forest & 20D TruncatedSVD Market Basket." />
+  <meta property="og:title" content="1.067M-Row UK Retail — Multi-Model Data Science & CLV Engine" />
+  <meta property="og:description" content="1,067,371 multi-sheet Excel rows -> £17.07M GMV · Stacking Ensemble 0.7979 AUC · Top 20% VIPs = 73.22% of 90d Revenue · 31.63x Basket Lift · 8-Sheet Live Excel." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/mostafasaad91/retail-1m-clv-datascience-engine/main/assets/social-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-cyan" aria-hidden="true"></div>
+  <div class="orb orb-violet" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <span class="live-badge mono"><span class="pulse"></span>LIVE DATA SCIENCE · 1,067,371 MULTI-SHEET EXCEL ROWS</span>
+        <h1>UK Retail 1M+ <span class="cyan">CLV &amp; Multi-Model Engine</span></h1>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Dashboard Pages">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" data-i18n="tab_overview">01 · QA &amp; Weekly Forecast</button>
+        <button class="tab-btn" data-tab="clv" role="tab" aria-selected="false" data-i18n="tab_clv">02 · Two-Stage CLV &amp; SHAP</button>
+        <button class="tab-btn" data-tab="survival" role="tab" aria-selected="false" data-i18n="tab_survival">03 · Survival &amp; What-If Sim</button>
+        <button class="tab-btn" data-tab="anomalies" role="tab" aria-selected="false" data-i18n="tab_anomalies">04 · Anomalies &amp; SVD Basket</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="pill-btn mono" id="themeToggle" type="button" title="Toggle AMOLED / Light">☀</button>
+        <button class="pill-btn mono" id="langToggle" type="button">عربي</button>
+        <a href="https://github.com/mostafasaad91/retail-1m-clv-datascience-engine/raw/main/outputs/Retail_1M_DataScience_Executive_Workbook.xlsx" class="pill-btn emerald-btn mono" target="_blank" rel="noopener">⬇ 8-Sheet Excel</a>
+        <a href="https://github.com/mostafasaad91/retail-1m-clv-datascience-engine" class="pill-btn mono external-only" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mostafasaad91.github.io/?track=data" class="pill-btn cyan-btn mono external-only" target="_blank" rel="noopener">Portfolio ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-body">
+    <!-- KPI RIBBON (Always Visible) -->
+    <section class="kpi-strip">
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_gmv">CLEAN GROSS GMV</span>
+        <strong class="kpi-val cyan mono">£17.07M</strong>
+        <span class="kpi-sub">36,594 invoices · 0 fan-out</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_auc">STACKING TEST AUC</span>
+        <strong class="kpi-val emerald mono">0.7979</strong>
+        <span class="kpi-sub">Out-of-time · Brier 0.1904</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_clv">TOP 20% CLV SHARE</span>
+        <strong class="kpi-val violet mono">73.22%</strong>
+        <span class="kpi-sub">D10 alone = 59.98% of 90d rev</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_surv">12M LOYAL SURVIVAL</span>
+        <strong class="kpi-val emerald mono">89.41%</strong>
+        <span class="kpi-sub">vs 25.22% one-time buyers</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_anom">ANOMALY CANCEL SHARE</span>
+        <strong class="kpi-val rose mono">67.26%</strong>
+        <span class="kpi-sub">118 accounts · 34.8% of GMV</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_lift">MAX BASKET LIFT</span>
+        <strong class="kpi-val amber mono">31.63x</strong>
+        <span class="kpi-sub">1,798 bundles · 13.78% MAPE</span>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 1: QA FUNNEL & WEEKLY FORECAST ================= -->
+    <section class="tab-panel active" id="panel-overview">
+      <div class="grid-2-wide">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono cyan" data-i18n="p1_fc_eyebrow">TIME-SERIES · 98 COMPLETE WEEKS + 12W HOLDOUT + 8W FORWARD</span>
+              <h2 data-i18n="p1_fc_title">Weekly Revenue Backtest &amp; 8-Week Forecast (80% CI)</h2>
+            </div>
+            <div class="seg-btns mono" id="revViewToggle">
+              <button class="seg-btn active" data-mode="weekly" type="button">Weekly Forecast</button>
+              <button class="seg-btn" data-mode="monthly" type="button">24M Monthly GMV</button>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartRevenue"></canvas></div>
+          <div class="note-strip mono">
+            <span>12W Holdout:</span>
+            <strong class="emerald">LightGBM Lag 13.78% MAPE (£32.3K MAE)</strong> ·
+            <span>4W Roll 13.97%</span> ·
+            <span>Ridge Fourier 15.04%</span> ·
+            <span>Naive 20.86%</span> ·
+            <span class="cyan">Next 8W Total: £1,250,440</span>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono violet" data-i18n="p1_geo_eyebrow">GLOBAL FOOTPRINT · 41 COUNTRIES</span>
+              <h2 data-i18n="p1_geo_title">Top-5 Markets &amp; SKU ABC Pareto</h2>
+            </div>
+            <div class="seg-btns mono" id="geoParetoToggle">
+              <button class="seg-btn active" data-mode="pareto" type="button">ABC Pareto</button>
+              <button class="seg-btn" data-mode="countries" type="button">Top Countries</button>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartGeoPareto"></canvas></div>
+          <div class="note-strip mono">
+            <strong class="emerald">A-Tier: 650 SKUs (14.1%) = 70.0% (£11.95M)</strong> ·
+            <span>UK 83.71%</span> ·
+            <span>EIRE AOV £1,111</span> ·
+            <span>NL AOV £2,545</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass mt-1">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono emerald" data-i18n="p1_qa_eyebrow">MULTI-SHEET EXCEL → SQLITE STAR SCHEMA RECONCILIATION</span>
+            <h2 data-i18n="p1_qa_title">1,067,371 Raw Rows → Zero Fan-Out Data QA Funnel</h2>
+          </div>
+          <span class="badge-pill mono emerald">2 Native Sheets · 9 SQL Views</span>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-box">
+            <span class="mono">RAW MULTI-SHEET EXCEL</span>
+            <strong class="cyan mono">1,067,371</strong>
+            <small>2009–10 (525,461) + 2010–11 (541,910)</small>
+          </div>
+          <div class="qa-box">
+            <span class="mono">CANCELED (PRESERVED)</span>
+            <strong class="rose mono">19,494</strong>
+            <small>£719,653 kept for behavioral ML</small>
+          </div>
+          <div class="qa-box">
+            <span class="mono">GUEST / NON-SKU / DUPES</span>
+            <strong class="amber mono">274,793</strong>
+            <small>243K guest · 5.7K fees · 26.1K dupes</small>
+          </div>
+          <div class="qa-box">
+            <span class="mono">CLEAN FACT SALES</span>
+            <strong class="emerald mono">776,575</strong>
+            <small>36,594 invoices · 5,852 customers</small>
+          </div>
+          <div class="qa-box">
+            <span class="mono">RECONCILED GROSS GMV</span>
+            <strong class="violet mono">£17.07M</strong>
+            <small>4,619 SKUs · AOV £466.42</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2: TWO-STAGE CLV & SHAP ================= -->
+    <section class="tab-panel" id="panel-clv">
+      <div class="grid-2-eq">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono emerald" data-i18n="p2_dec_eyebrow">STAGE B · OUT-OF-TIME XGBOOST CLV VALIDATION</span>
+              <h2 data-i18n="p2_dec_title">Predicted vs Actual 90-Day Spend Across Deciles</h2>
+            </div>
+          </div>
+          <div class="chart-wrap h-300"><canvas id="chartDeciles"></canvas></div>
+          <div class="note-strip mono">
+            <strong class="emerald">Top 20% (D9–D10) = 73.22% of Actual Rev (£1.97M / £2.69M)</strong> ·
+            <span>Spearman ρ = 0.5490</span> ·
+            <span>MAE £394 vs Naive £597</span>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono cyan" data-i18n="p2_shap_eyebrow">EXPLAINABLE AI · GLOBAL TREESHAP DRIVERS</span>
+              <h2 data-i18n="p2_shap_title">Top Drivers of 90-Day Purchase Probability</h2>
+            </div>
+            <div class="seg-btns mono" id="mlViewToggle">
+              <button class="seg-btn active" data-mode="shap" type="button">TreeSHAP</button>
+              <button class="seg-btn" data-mode="bench" type="button">Model Benchmark</button>
+            </div>
+          </div>
+          <div class="chart-wrap h-300"><canvas id="chartShapBench"></canvas></div>
+          <div class="roi-compare-box">
+            <div class="roi-card">
+              <span class="mono">BLANKET £15 VOUCHER (P ≤ 0.50)</span>
+              <strong class="rose mono">-£15,026 Net</strong>
+              <small>Over-subsidizes low-AOV dormant buyers</small>
+            </div>
+            <div class="roi-card win">
+              <span class="mono">VAL-TUNED THRESHOLD (0.17)</span>
+              <strong class="emerald mono">68.0% Loss Cut</strong>
+              <small>Proves retention must be CLV-gated to VIPs</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass mt-1">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono violet" data-i18n="p2_tbl_eyebrow">HELD-OUT TEST SNAPSHOT (2011-09-01) · TOP-250 SCORED VIPs</span>
+            <h2 data-i18n="p2_tbl_title">Actionable 90-Day CLV Predictions &amp; CRM Tier Queue</h2>
+          </div>
+          <div class="queue-filters">
+            <input type="search" id="vipSearch" class="search-input mono" placeholder="Search Customer ID or Country..." />
+            <select id="vipTierFilter" class="search-input mono">
+              <option value="ALL">All Tiers</option>
+              <option value="D10">Decile 10 (Top 10%)</option>
+              <option value="D9">Decile 9 (Top 20%)</option>
+              <option value="INTL">International Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table mono">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Country</th>
+                <th>Orders</th>
+                <th>Recency (d)</th>
+                <th>Hist Rev (£)</th>
+                <th>P(Buy 90d)</th>
+                <th>Pred 90d CLV</th>
+                <th>Actual 90d Spend</th>
+                <th>Decile</th>
+              </tr>
+            </thead>
+            <tbody id="vipTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: KAPLAN-MEIER SURVIVAL & WHAT-IF SIM ================= -->
+    <section class="tab-panel" id="panel-survival">
+      <div class="grid-2-wide">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono emerald" data-i18n="p3_km_eyebrow">KAPLAN-MEIER LIFECYCLE SURVIVAL · 5,852 CUSTOMERS</span>
+              <h2 data-i18n="p3_km_title">12-Month Customer Survival Probability by Loyalty Tier</h2>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartSurvival"></canvas></div>
+          <div class="note-strip mono">
+            <strong class="emerald">Loyal (5+ Orders): 89.41% at M12</strong> ·
+            <strong class="cyan">Repeat (2–4): 45.21%</strong> ·
+            <strong class="rose">One-Time: 25.22%</strong> ·
+            <span>Overall Repeat Rate: 72.35%</span>
+          </div>
+        </div>
+
+        <div class="card glass accent-emerald">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono cyan" data-i18n="p3_sim_eyebrow">INTERACTIVE CLV RETENTION SIMULATOR</span>
+              <h2 data-i18n="p3_sim_title">CLV-Gated VIP Retention ROI Calculator</h2>
+            </div>
+          </div>
+          <div class="sim-controls">
+            <div class="slider-row">
+              <div class="slider-lbl mono">
+                <span>VIPs Targeted (Top Predicted Deciles)</span>
+                <strong class="cyan" id="simTargetVal">522 VIPs (Top 10%)</strong>
+              </div>
+              <input type="range" id="simTarget" min="100" max="1500" step="50" value="522" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-lbl mono">
+                <span>Incentive / Concierge Cost per VIP (£)</span>
+                <strong class="amber" id="simCostVal">£25</strong>
+              </div>
+              <input type="range" id="simCost" min="5" max="100" step="5" value="25" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-lbl mono">
+                <span>Incremental Retention Uplift (%)</span>
+                <strong class="emerald" id="simUpliftVal">+8.0%</strong>
+              </div>
+              <input type="range" id="simUplift" min="2" max="25" step="1" value="8" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-lbl mono">
+                <span>Gross Contribution Margin (%)</span>
+                <strong class="violet" id="simMarginVal">38%</strong>
+              </div>
+              <input type="range" id="simMargin" min="20" max="60" step="2" value="38" />
+            </div>
+          </div>
+
+          <div class="sim-results">
+            <div class="sim-kpi">
+              <span class="mono">INCREMENTAL 90D GMV</span>
+              <strong class="cyan mono" id="simRevOut">£0</strong>
+            </div>
+            <div class="sim-kpi">
+              <span class="mono">GROSS MARGIN GAIN</span>
+              <strong class="violet mono" id="simMarginOut">£0</strong>
+            </div>
+            <div class="sim-kpi">
+              <span class="mono">CAMPAIGN COST</span>
+              <strong class="amber mono" id="simBudgetOut">£0</strong>
+            </div>
+            <div class="sim-kpi">
+              <span class="mono">NET 90D PROFIT &amp; ROI</span>
+              <strong class="emerald mono" id="simNetOut">£0</strong>
+            </div>
+          </div>
+          <div class="compare-strip mono">
+            <span>Anchored to verified D9–D10 avg 90d spend (£1,886/VIP)</span>
+            <strong class="emerald" id="simRoiBadge">ROI 0.0x</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass mt-1">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono violet" data-i18n="p3_coh_eyebrow">COHORT RETENTION MATRIX · MONTHS 0 TO 12</span>
+            <h2 data-i18n="p3_coh_title">Monthly Acquisition Cohort Repeat Retention (%)</h2>
+          </div>
+          <span class="badge-pill mono emerald">Avg M1: 20.17% · Avg M12: 18.27%</span>
+        </div>
+        <div class="cohort-wrap" id="cohortWrap"></div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: ISOLATION FOREST ANOMALIES & SVD BASKET ================= -->
+    <section class="tab-panel" id="panel-anomalies">
+      <div class="grid-2-eq">
+        <div class="card glass accent-rose">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono rose" data-i18n="p4_anom_eyebrow">ISOLATION FOREST (TOP 2% = 118 ACCOUNTS) · 82.9% PCA VAR</span>
+              <h2 data-i18n="p4_anom_title">Wholesale &amp; Bulk-Cancellation Watchlist</h2>
+            </div>
+            <input type="search" id="anomSearch" class="search-input mono" placeholder="Filter ID / Country..." />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table mono">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Country</th>
+                  <th>Gross Rev</th>
+                  <th>Canceled (£)</th>
+                  <th>Cancel %</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="anomTableBody"></tbody>
+            </table>
+          </div>
+          <div class="note-strip mono">
+            <strong class="rose">118 Accounts (2.0%) = 67.26% of All Canceled Value (£484K+)</strong> ·
+            <span>34.83% of Gross GMV</span>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono violet" data-i18n="p4_bsk_eyebrow">32,557 INVOICES MINED · 20D TRUNCATEDSVD EMBEDDINGS</span>
+              <h2 data-i18n="p4_bsk_title">High-Lift Market Basket Recommender (1,798 Bundles)</h2>
+            </div>
+            <input type="search" id="bundleSearch" class="search-input mono" placeholder="Search SKU or Product (e.g. TEACUP)..." />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table mono">
+              <thead>
+                <tr>
+                  <th>Product A</th>
+                  <th>Product B</th>
+                  <th>Co-Orders</th>
+                  <th>Conf %</th>
+                  <th>Lift</th>
+                  <th>SVD Cos</th>
+                </tr>
+              </thead>
+              <tbody id="bundleTableBody"></tbody>
+            </table>
+          </div>
+          <div class="note-strip mono">
+            <strong class="amber">Max Lift: 31.63x</strong> ·
+            <strong class="cyan">250 Core SKUs Embedded (20D SVD)</strong> ·
+            <span>Up to 100.0% Latent Cosine</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot mono">
+    <span>Built by Mostafa Saad · Official UCI Online Retail II (1,067,371 Multi-Sheet Excel Rows) · 100% Real Verified Data</span>
+    <div>
+      <a href="https://github.com/mostafasaad91/retail-1m-clv-datascience-engine" target="_blank" rel="noopener">GitHub Repo</a> ·
+      <a href="https://github.com/mostafasaad91/retail-1m-clv-datascience-engine/blob/main/docs/PROJECT_STORY.md" target="_blank" rel="noopener">Bilingual Story (EN/AR)</a> ·
+      <a href="https://mostafasaad91.github.io/" target="_blank" rel="noopener">Main Portfolio</a>
+    </div>
+  </footer>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>

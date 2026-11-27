@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/*.xlsx
+data/raw/*.csv
+outputs/retail_1m_dw.db
+.DS_Store
+Thumbs.db
