@@ -2,7 +2,7 @@
 
 ![1.067M-Row Retail CLV & Data Science Engine](assets/social-preview.png)
 
-# 1.067M-Row UK Retail — Multi-Model Data Science, CLV & Market Basket Engine
+# 1.067M-Row UK Retail — CLV Prediction, Survival & Market Basket Engine
 
 **End-to-End Production Data Science Pipeline: Multi-Sheet Raw Excel (`1,067,371` Rows) → SQLite Star Schema (`9` Analytical Views) → Out-of-Time Two-Stage CLV Stacking Ensemble + TreeSHAP + Kaplan-Meier Survival + Isolation Forest + 20D TruncatedSVD Market Basket + Weekly Lag Forecast → `8` True AMOLED Figures + `8`-Sheet Live-Formula Executive Excel Workbook + Live 4-Page Web Dashboard**
 
