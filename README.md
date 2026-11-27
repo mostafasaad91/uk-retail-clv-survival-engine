@@ -1,18 +1,18 @@
 <div align="center">
 
-![1.067M-Row Retail CLV & Data Science Engine](assets/social-preview.png)
+![UK Retail — CLV, Survival & Market Basket Engine](assets/social-preview.png)
 
-# 1.067M-Row UK Retail — CLV Prediction, Survival & Market Basket Engine
+# UK Retail — CLV Prediction, Survival & Market Basket Engine
 
 **End-to-End Production Data Science Pipeline: Multi-Sheet Raw Excel (`1,067,371` Rows) → SQLite Star Schema (`9` Analytical Views) → Out-of-Time Two-Stage CLV Stacking Ensemble + TreeSHAP + Kaplan-Meier Survival + Isolation Forest + 20D TruncatedSVD Market Basket + Weekly Lag Forecast → `8` True AMOLED Figures + `8`-Sheet Live-Formula Executive Excel Workbook + Live 4-Page Web Dashboard**
 
 [![pytest Suite](https://img.shields.io/badge/pytest_QA_Suite-4%2F4_Passing-10B981?style=flat&logo=pytest&logoColor=white)](tests/test_pipeline.py)
-[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-4_Interactive_Pages-00E5FF?style=flat&logo=githubpages&logoColor=white)](https://mostafasaad91.github.io/retail-1m-clv-datascience-engine/)
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-4_Interactive_Pages-00E5FF?style=flat&logo=githubpages&logoColor=white)](https://mostafasaad91.github.io/uk-retail-clv-survival-engine/)
 [![Dataset Scale](https://img.shields.io/badge/UCI_Online_Retail_II-1,067,371_Rows_(2_Sheets)-8B5CF6?style=flat)](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 [![Excel Workbook](https://img.shields.io/badge/Excel_Deliverable-8_Sheets_%7C_100%2B_Live_Formulas-10B981?style=flat&logo=microsoftexcel&logoColor=white)](outputs/Retail_1M_DataScience_Executive_Workbook.xlsx)
 [![Story EN/AR](https://img.shields.io/badge/Project_Story-Bilingual_EN_%2F_AR-F59E0B?style=flat)](docs/PROJECT_STORY.md)
 
-**[▶ Launch Live 4-Page Interactive Dashboard](https://mostafasaad91.github.io/retail-1m-clv-datascience-engine/)** · **[⬇ Download 8-Sheet Live-Formula Excel Workbook](https://github.com/mostafasaad91/retail-1m-clv-datascience-engine/raw/main/outputs/Retail_1M_DataScience_Executive_Workbook.xlsx)** · **[📖 Read Bilingual Case Study (EN / AR)](docs/PROJECT_STORY.md)**
+**[▶ Launch Live 4-Page Interactive Dashboard](https://mostafasaad91.github.io/uk-retail-clv-survival-engine/)** · **[⬇ Download 8-Sheet Live-Formula Excel Workbook](https://github.com/mostafasaad91/uk-retail-clv-survival-engine/raw/main/outputs/Retail_1M_DataScience_Executive_Workbook.xlsx)** · **[📖 Read Bilingual Case Study (EN / AR)](docs/PROJECT_STORY.md)**
 
 </div>
 
@@ -88,7 +88,7 @@ flowchart LR
 
 ## 8-Sheet Live-Formula Executive Excel Workbook
 
-Download directly: **[`outputs/Retail_1M_DataScience_Executive_Workbook.xlsx`](https://github.com/mostafasaad91/retail-1m-clv-datascience-engine/raw/main/outputs/Retail_1M_DataScience_Executive_Workbook.xlsx)** (`96 KB`, generated programmatically via `openpyxl` with **100+ live Excel formulas**, **4 native Excel charts**, conditional formatting, and zero hardcoded summary outputs).
+Download directly: **[`outputs/Retail_1M_DataScience_Executive_Workbook.xlsx`](https://github.com/mostafasaad91/uk-retail-clv-survival-engine/raw/main/outputs/Retail_1M_DataScience_Executive_Workbook.xlsx)** (`96 KB`, generated programmatically via `openpyxl` with **100+ live Excel formulas**, **4 native Excel charts**, conditional formatting, and zero hardcoded summary outputs).
 
 | Sheet # | Tab Name | Contents & Live Formula Architecture |
 | :---: | :--- | :--- |
@@ -106,7 +106,7 @@ Download directly: **[`outputs/Retail_1M_DataScience_Executive_Workbook.xlsx`](h
 ## Repository Structure
 
 ```text
-retail-1m-clv-datascience-engine/
+uk-retail-clv-survival-engine/
 ├── .github/workflows/ci.yml              # GitHub Actions pytest CI (green passing)
 ├── assets/social-preview.png             # 1280x640 True AMOLED GitHub social banner
 ├── docs/
@@ -162,6 +162,6 @@ python -m pytest -v tests/test_pipeline.py
 
 **Mostafa Saad** — Data Analyst, BI/ML Specialist & Football Data Analyst  
 - 🌐 **Live Portfolio:** [mostafasaad91.github.io](https://mostafasaad91.github.io/)  
-- 📊 **Live Dashboard:** [mostafasaad91.github.io/retail-1m-clv-datascience-engine](https://mostafasaad91.github.io/retail-1m-clv-datascience-engine/)  
+- 📊 **Live Dashboard:** [mostafasaad91.github.io/uk-retail-clv-survival-engine](https://mostafasaad91.github.io/uk-retail-clv-survival-engine/)  
 - 💼 **LinkedIn:** [linkedin.com/in/mostafa-saad-171086191](https://www.linkedin.com/in/mostafa-saad-171086191/)  
 - 🐙 **GitHub:** [github.com/mostafasaad91](https://github.com/mostafasaad91)

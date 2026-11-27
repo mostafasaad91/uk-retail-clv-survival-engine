@@ -28,7 +28,7 @@ A UK multi-channel online gift & homeware retailer accumulated **1,067,371 trans
 - **Weekly Revenue Forecast:** **LightGBM Lag Forecaster** achieved **`13.78%` MAPE** on a 12-week unseen holdout (beating Naive `20.86%` and Ridge Fourier `15.04%`), forecasting **`£1,250,440`** over the next 8 weeks.
 
 ### 3. Executive Deliverables
-1. **Live 4-Page Interactive Web Dashboard:** [mostafasaad91.github.io/retail-1m-clv-datascience-engine](https://mostafasaad91.github.io/retail-1m-clv-datascience-engine/) (True AMOLED + Light mode + EN/AR toggle + Interactive What-If CLV Simulator + Searchable VIP, Anomaly & Basket tables).
+1. **Live 4-Page Interactive Web Dashboard:** [mostafasaad91.github.io/uk-retail-clv-survival-engine](https://mostafasaad91.github.io/uk-retail-clv-survival-engine/) (True AMOLED + Light mode + EN/AR toggle + Interactive What-If CLV Simulator + Searchable VIP, Anomaly & Basket tables).
 2. **8-Sheet Live-Formula Executive Excel Workbook:** `outputs/Retail_1M_DataScience_Executive_Workbook.xlsx` (`100+` dynamic Excel formulas, `4` native charts, interactive `What_If_CLV_Simulator`).
 3. **8 Publication-Grade AMOLED Visuals & Automated `pytest` CI Pipeline.**
 
@@ -57,6 +57,6 @@ A UK multi-channel online gift & homeware retailer accumulated **1,067,371 trans
 - **البيع المشترك والتنبؤ الأسبوعي:** **`1,798` حزمة منتج** بـ Lift أعلى من 3 أضعاف (الحد الأقصى **`31.63x`** وتشابه SVD **`99.9%`**)، وموديل **LightGBM Lag Forecaster** حقق **`13.78%` MAPE** (أفضل من Baseline `20.86%`) بتوقع **`£1.25M`** خلال 8 أسابيع قادمة.
 
 ### ٣. مخرجات المشروع الجاهزة للعرض
-- **داشبورد تفاعلي مباشر (4 صفحات AMOLED + عربي/إنجليزي + محاكي What-If):** [افتح الداشبورد المباشر](https://mostafasaad91.github.io/retail-1m-clv-datascience-engine/)
+- **داشبورد تفاعلي مباشر (4 صفحات AMOLED + عربي/إنجليزي + محاكي What-If):** [افتح الداشبورد المباشر](https://mostafasaad91.github.io/uk-retail-clv-survival-engine/)
 - **ملف إكسيل تنفيذي من 8 شيتات بأكثر من 100 معادلة حية و4 تشارتات:** `outputs/Retail_1M_DataScience_Executive_Workbook.xlsx`
 - **8 رسوم بيانية AMOLED احترافية + اختبارات pytest تلقائية على GitHub Actions.**
